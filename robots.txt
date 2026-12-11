@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://plajaman.github.io/brennerei-waibel/sitemap.xml
