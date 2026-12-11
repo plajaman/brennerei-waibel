@@ -61,7 +61,7 @@
   function zeigeSorten() {
     var html = SORTEN.map(function (s) {
       var bild = s.bild
-        ? '<div class="sorte-bild"><img src="' + s.bild + '" width="158" height="900" loading="lazy" alt="Flasche ' + esc(s.name) + ' der Brennerei Waibel"></div>'
+        ? '<div class="sorte-bild"><img src="' + s.bild + '" width="162" height="900" loading="lazy" alt="Flasche ' + esc(s.name) + ' der Brennerei Waibel"></div>'
         : '<div class="sorte-bild ohne">' + esc(s.art) + '</div>';
       var medaille = s.medaille ? '<span class="preis-medaille"><span class="punkt ' + s.medaille.stufe + '"></span>' + esc(s.medaille.text) + "</span>" : "";
       var preise = s.preise

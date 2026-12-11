@@ -200,3 +200,5 @@ dialog#gross .zu{position:absolute;top:8px;right:8px;width:42px;height:42px;bord
   .korb.offen{transform:none}
   .korb-knopf{left:16px;right:16px;bottom:14px}
 }
+.sorte-bild{background:radial-gradient(ellipse at 50% 92%,rgba(60,40,10,.10) 0,transparent 45%)}
+.sorte-bild img{filter:drop-shadow(0 10px 12px rgba(60,40,10,.18))}
