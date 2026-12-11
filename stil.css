@@ -187,3 +187,16 @@ dialog#gross .zu{position:absolute;top:8px;right:8px;width:42px;height:42px;bord
 .sorte-bild{align-items:center}
 .sorte-bild img{height:300px;max-height:none;width:auto}
 @media (max-width:760px){.sorte{grid-template-columns:90px 1fr}.sorte-bild img{height:230px}}
+
+/* Rechner zum Einfahren */
+.korb{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:80;background:var(--creme);box-shadow:-20px 0 50px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column}
+.korb.offen{transform:none}
+.korb-kopf{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--nacht);color:#fff;font-family:var(--serif);font-size:1.2rem}
+.korb-kopf .x{background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer;line-height:1}
+.korb .rechner-karte{position:static;border:0;box-shadow:none;border-radius:0;overflow:auto;flex:1}
+.korb-knopf{position:fixed;right:20px;bottom:20px;z-index:70;background:var(--gold);color:var(--nacht);border:0;border-radius:999px;padding:14px 22px;font:700 1rem var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:pointer}
+@media (max-width:760px){
+  .korb{top:auto;left:0;width:100%;max-height:78vh;border-radius:20px 20px 0 0;transform:translateY(105%)}
+  .korb.offen{transform:none}
+  .korb-knopf{left:16px;right:16px;bottom:14px}
+}
