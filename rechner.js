@@ -12,29 +12,29 @@
   };
 
   var SORTEN = [
-    { id: "williams", name: "Williams-Christ Birnenbrand", art: "Obstbrand", vol: "40 % vol.", bild: "bilder/flasche-williams.webp",
+    { id: "williams", name: "Williams-Christ Birnenbrand", art: "Obstbrand", vol: "40 % vol.", bild: "bilder/produkt-williams", obst: "Birnen",
       text: "Klassischer Birnenbrand aus Williams-Christ-Birnen mit feinem, fruchtigem Duft.",
       medaille: { stufe: "bronze", text: "Bronze 2012" },
       preise: { "1,0 l": 19.50, "0,7 l": 14.50, "0,5 l": 11.50, "0,35 l": 9.00 } },
-    { id: "kirsch", name: "Kirschwasser", art: "Obstbrand", vol: "40 % vol.", bild: "bilder/flasche-kirsch.webp",
+    { id: "kirsch", name: "Kirschwasser", art: "Obstbrand", vol: "40 % vol.", bild: "bilder/produkt-kirsch", obst: "Kirschen",
       text: "Aromatischer Kirschbrand mit klarer Fruchtnote. Der Jahrgang 2018 wurde mit Silber ausgezeichnet.",
       medaille: { stufe: "silber", text: "Silber · Baden Best Spirits 2020" },
       preise: { "1,0 l": 19.50, "0,7 l": 14.50, "0,5 l": 11.50, "0,35 l": 9.00 } },
-    { id: "mirabelle", name: "Mirabellenwasser", art: "Obstbrand", vol: "40 % vol.", bild: "bilder/flasche-mirabelle.webp",
+    { id: "mirabelle", name: "Mirabellenwasser", art: "Obstbrand", vol: "40 % vol.", bild: "bilder/produkt-mirabelle", obst: "Mirabellen",
       text: "Feiner Mirabellenbrand mit weichem Duft und eleganter Steinobstnote.",
       medaille: { stufe: "gold", text: "Gold 2012" },
       preise: { "1,0 l": 19.50, "0,7 l": 14.50, "0,5 l": 11.50, "0,35 l": 9.00 } },
-    { id: "zwetschge", name: "Zwetschgenwasser", art: "Obstbrand", vol: "40 % vol.", bild: "bilder/flasche-zwetschge.webp",
+    { id: "zwetschge", name: "Zwetschgenwasser", art: "Obstbrand", vol: "40 % vol.", bild: "bilder/produkt-zwetschge", obst: "Zwetschgen",
       text: "Charakterstarker Zwetschgenbrand, würzig, rund und traditionell gebrannt.",
       preise: { "1,0 l": 14.50, "0,7 l": 11.50, "0,5 l": 9.50, "0,35 l": 8.50 } },
-    { id: "obstbrand", name: "Bodensee-Obstbrand aus Äpfeln und Birnen", art: "Klassiker", vol: "42 % vol.", bild: "bilder/flasche-obstbrand.webp",
+    { id: "obstbrand", name: "Bodensee-Obstbrand aus Äpfeln und Birnen", art: "Klassiker", vol: "42 % vol.", bild: "bilder/produkt-obstbrand", obst: "Äpfeln und Birnen",
       text: "Der traditionelle Obstler vom Bodensee aus Äpfeln und Birnen. Der Jahrgang 2011 wurde mit Bronze ausgezeichnet.",
       medaille: { stufe: "bronze", text: "Bronze · Baden Best Spirits 2020" },
       preise: { "1,0 l": 12.00, "0,7 l": 10.00, "0,5 l": 8.00 } },
-    { id: "korn", name: "Kornbrand", art: "Klassiker", vol: "42 % vol.", bild: "",
+    { id: "korn", name: "Kornbrand", art: "Klassiker", vol: "42 % vol.", bild: "bilder/produkt-korn", obst: "Getreideähren", symbol: true,
       text: "Milder, ehrlicher Kornbrand, klar und geradlinig.",
       preise: { "1,0 l": 12.00, "0,7 l": 10.00, "0,5 l": 8.00 } },
-    { id: "brombeer", name: "Brombeer-Likör", art: "Likör", vol: "", bild: "",
+    { id: "brombeer", name: "Brombeer-Likör", art: "Likör", vol: "", bild: "bilder/produkt-brombeer", obst: "Brombeeren", symbol: true,
       text: "Fruchtige Besonderheit, je nach Saison und Verfügbarkeit. Bitte direkt anfragen.",
       preise: null }
   ];
@@ -61,7 +61,7 @@
   function zeigeSorten() {
     var html = SORTEN.map(function (s) {
       var bild = s.bild
-        ? '<div class="sorte-bild"><img src="' + s.bild + '" width="162" height="900" loading="lazy" alt="Flasche ' + esc(s.name) + ' der Brennerei Waibel"></div>'
+        ? '<button type="button" class="sorte-bild" data-gross="' + s.bild + '.webp" aria-label="' + esc(s.name) + ' groß ansehen"><img src="' + s.bild + '-klein.webp" srcset="' + s.bild + '-klein.webp 600w, ' + s.bild + '.webp 1200w" sizes="(max-width:760px) 92vw, 420px" width="600" height="400" loading="lazy" alt="' + (s.symbol ? "Symbolbild: " : "") + esc(s.name) + ' der Brennerei Waibel mit Etikett und ' + esc(s.obst || "Früchten") + '"></button>'
         : '<div class="sorte-bild ohne">' + esc(s.art) + '</div>';
       var medaille = s.medaille ? '<span class="preis-medaille"><span class="punkt ' + s.medaille.stufe + '"></span>' + esc(s.medaille.text) + "</span>" : "";
       var preise = s.preise
@@ -70,7 +70,7 @@
           }).join("") + "</div>"
         : '<p class="anfrage-preis">Preis auf Anfrage</p>';
       return '<article class="sorte" id="sorte-' + s.id + '">' + bild + "<div>" +
-        '<p class="art">' + esc(s.art) + "</p><h3>" + esc(s.name) + "</h3>" +
+        '<p class="art">' + esc(s.art) + (s.symbol ? ' <span class="symbol">· Symbolbild</span>' : "") + "</p><h3>" + esc(s.name) + "</h3>" +
         (s.vol ? '<p class="info">' + s.vol + "</p>" : "") + medaille +
         '<p class="info">' + esc(s.text) + "</p>" + preise + "</div></article>";
     }).join("");
